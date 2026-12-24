@@ -10,10 +10,12 @@ var BOARD_URL = 'https://script.google.com/macros/s/AKfycbwLVdBKsJt88ZCrRiZTU_fc
     '.gm input{font:inherit;padding:6px 10px;border:1px solid #d6b473;border-radius:10px;max-width:10rem}.gm button{font:inherit;padding:6px 16px;margin-inline-start:8px;border:2px solid #15515d;border-radius:10px;background:#15515d;color:#fff;cursor:pointer}' +
     '.gm ol{list-style:none;padding:0;margin:6px 0 0}.gs{margin-inline-start:auto;color:#a4502f}';
   document.head.appendChild(css);
-  function send() {
-    if (!BOARD_URL || !me || !best[page]) return Promise.resolve();
-    return fetch(BOARD_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({ name: me, story: page, stars: best[page] }) }).catch(function () {});
+  function post(story) {
+    if (!BOARD_URL || !me || !best[story]) return Promise.resolve();
+    return fetch(BOARD_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({ name: me, story: story, stars: best[story] }) }).catch(function () {});
   }
+  function send() { return post(page); }
+  function sendAll() { return Object.keys(best).reduce(function (q, k) { return q.then(function () { return post(k); }); }, Promise.resolve()); }
   var box = document.createElement('div'); box.className = 'gm';
   var board = document.createElement('div');
   function line(tag, text, parent) { var x = document.createElement(tag); x.textContent = text; parent.appendChild(x); return x; }
@@ -26,7 +28,7 @@ var BOARD_URL = 'https://script.google.com/macros/s/AKfycbwLVdBKsJt88ZCrRiZTU_fc
     }
     line('div', 'اُكْتُبِ اسْمَكَ فِي اللُّعْبَةِ (لَقَبًا):', box);
     var i = document.createElement('input'); i.maxLength = 14; i.setAttribute('aria-label', 'اللقب'); box.appendChild(i);
-    line('button', 'اِلْعَبْ', box).onclick = function () { me = i.value.trim(); if (!me) return; put('nick', me); ask(); send(); };
+    line('button', 'اِلْعَبْ', box).onclick = function () { me = i.value.trim(); if (!me) return; put('nick', me); ask(); sendAll().then(function () { if (board.className) show(); }); };
   }
   function show() {
     if (!BOARD_URL) return;
@@ -44,7 +46,7 @@ var BOARD_URL = 'https://script.google.com/macros/s/AKfycbwLVdBKsJt88ZCrRiZTU_fc
     [].forEach.call(main.querySelectorAll('li a'), function (a) {
       var s = best[a.getAttribute('href').replace('.html', '')]; if (s) line('span', '⭐ ' + s, a).className = 'gs';
     });
-    show();
+    sendAll().then(show);
     return;
   }
   var hero = document.querySelector('.hero'); hero.parentNode.insertBefore(box, hero);
