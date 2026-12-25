@@ -477,17 +477,44 @@ function challenge(){
  timer=setInterval(function(){left--;if(left<=0){left=0;clearInterval(timer);var r=Math.max(get(key,0),score);put(key,r);word.textContent='🏁 '+score;box.textContent='';if(score&&score>=r)box.textContent='🏆 🎉';btn(box,L.chal,challenge);
    var me=get('fnick','');if(!AR&&cfg.post&&me&&r&&typeof URL!=='undefined')fetch('https://script.google.com/macros/s/AKfycbxAymHRH3Wa3Gg4BbrRd-VYw7gbzv1WE_LWkskTflwiPS_65_ZmI9c-r7dD_OsiwRkG/exec',{method:'POST',mode:'no-cors',body:JSON.stringify({name:me,page:cfg.post,stars:Math.min(r,60),total:60})}).catch(function(){})}show()},1000)}
 /* ---- 3. read aloud and record ---- */
+function prononce(t,p,note,rb,vb){
+ var R=window.SpeechRecognition||window.webkitSpeechRecognition,r=null,segs=[],want=false,timer;
+ var norm=function(w){return w.replace(/[^\u0621-\u063a\u0641-\u064a\u0671]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ؤ]/g,'و').replace(/ئ/g,'ي')};
+ var cut=function(s){return s.split(/\s+/).filter(Boolean)};
+ function check(){
+  var W=cut(t),best=null;
+  [0,1,2].forEach(function(k){
+   var said=segs.map(function(g){return (g[k]||g[0]).transcript.trim()}).join(' '),H=cut(said).map(norm),A=W.map(norm),L=[],i,j;
+   for(i=A.length;i>=0;i--){L[i]=[];for(j=H.length;j>=0;j--)L[i][j]=i===A.length||j===H.length?0:A[i]===H[j]?1+L[i+1][j+1]:Math.max(L[i+1][j],L[i][j+1])}
+   var ok=A.map(function(a){return !a});for(i=0,j=0;i<A.length&&j<H.length;){if(A[i]===H[j]){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+   var n=ok.filter(Boolean).length;if(!best||n>best.n)best={n:n,ok:ok,said:said}});
+  p.textContent='';p.dir='rtl';W.forEach(function(w,k){var s=document.createElement('span');s.textContent=w;s.style.color=best.ok[k]?'#15803d':'#dc2626';if(!best.ok[k])s.style.textDecoration='underline';p.appendChild(s);p.appendChild(document.createTextNode(' '))});
+  note.textContent=(best.n===W.length?'🌟 مُمْتَازٌ! كُلُّ الكَلِمَاتِ صَحِيحَةٌ.':'اِسْتَمِعْ ثُمَّ أَعِدِ الكَلِمَاتِ الحَمْرَاءَ.')+' (سَمِعْتُ: « '+best.said+' »)'}
+ rb.onclick=function(){
+  if(!R){note.textContent='اِفْتَحِ الكِتَابَ بِمُتَصَفِّحِ Chrome أَوْ Edge.';return}
+  if(r){r.stop();return}
+  quiet();if(prononce.r){try{prononce.r.abort()}catch(e){}}
+  var me=r=prononce.r=new R(),err='';segs=[];want=false;me.lang='ar-SA';me.continuous=true;me.interimResults=false;me.maxAlternatives=3;
+  me.onresult=function(e){if(!rb.isConnected){me.abort();return}segs=[].slice.call(e.results).map(function(x){return [].slice.call(x)})};
+  me.onerror=function(e){err=e.error};
+  me.onend=function(){clearTimeout(timer);if(r===me)r=null;rb.textContent=L.rec;rb.className='';
+   if(err==='not-allowed'||err==='service-not-allowed')note.textContent='اِسْمَحْ بِاسْتِعْمَالِ المِيكْرُوفُونِ ثُمَّ حَاوِلْ.';
+   else if(err==='network')note.textContent='تَحْتَاجُ إِلَى الإِنْتَرْنِتْ.';
+   else if(!segs.length)note.textContent='لَمْ أَسْمَعْ شَيْئًا. حَاوِلْ مَرَّةً أُخْرَى.';
+   else if(want)check();else note.textContent='اِنْتَهَى التَّسْجِيلُ. اِضْغَطْ عَلَى تَحَقَّقْ.';
+   want=false};
+  try{me.start()}catch(e){r=null;note.textContent='حَاوِلْ بَعْدَ قَلِيلٍ.';return}
+  p.textContent=t;rb.textContent=L.stop;rb.className='no';note.textContent='🔴 اِقْرَأِ الجُمْلَةَ ثُمَّ اضْغَطْ عَلَى تَحَقَّقْ.';
+  timer=setTimeout(function(){me.stop()},45000)};
+ vb.onclick=function(){if(r){want=true;r.stop()}else if(segs.length)check();else note.textContent='سَجِّلْ صَوْتَكَ أَوَّلًا.'}
+}
 function reading(){
- var i=0,urls={},deck=mix(sents);
- function step(){var t=deck[i%deck.length],c=screen(L.read),p=el('div','',c,t);p.style.fontSize='25px';var mine;
+ var i=0,deck=mix(sents);
+ function step(){var t=deck[i%deck.length],c=screen(L.read),p=el('div','',c,t);p.style.fontSize='25px';
+  if(prononce.r){try{prononce.r.abort()}catch(e){}}
   btn(c,L.listen,function(){say(t,false)});
-  var rb=btn(c,L.rec,function(){
-   if(rec&&rec.state==='recording'){rec.stop();return}
-   quiet();if(!navigator.mediaDevices||!window.MediaRecorder){note.textContent=L.nomic;return}
-   navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){if(!rb.isConnected){s.getTracks().forEach(function(x){x.stop()});return}var chunks=[];rec=new MediaRecorder(s);rec.ondataavailable=function(e){chunks.push(e.data)};
-    rec.onstop=function(){s.getTracks().forEach(function(x){x.stop()});urls[i]=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));mine.disabled=false;rb.textContent=L.rec;rb.className=''};rec.start();rb.textContent=L.stop;rb.className='no';note.textContent='🔴'}).catch(function(){note.textContent=L.nomic})});
-  mine=btn(c,L.mine,function(){quiet();player=new Audio(urls[i]);player.play();note.textContent='🌟'});mine.disabled=!urls[i];
-  var note=el('div','',c,'');btn(c,L.next,function(){i++;step()},'alt');foot(c)}
+  var qb=btn(c,L.rec,function(){}),vb=btn(c,'✔ تَحَقَّقْ مِنْ نُطْقِي',function(){}),note=el('div','',c,'');prononce(t,p,note,qb,vb);
+  btn(c,L.next,function(){i++;step()},'alt');foot(c)}
  step()}
 /* ---- 4. certificate ---- */
 function certificate(){
@@ -784,7 +811,11 @@ var liveCode=/[?&]live=(\d{4})/.exec(location.search);if(liveCode&&LIVE.indexOf(
 /* celebration: each finished exercise, a finished page, and the winning screen of a game */
 var st=document.createElement('style');st.textContent='.cf{position:fixed;top:-20px;width:12px;height:18px;z-index:99998;pointer-events:none;animation:cffall linear forwards}@keyframes cffall{to{transform:translateY(110vh) rotate(720deg)}}.cban{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.3);z-index:99999;background:#fffdf9;border:6px solid #ffb300;border-radius:28px;padding:14px 30px;text-align:center;font:900 34px/1.7 Am,serif;color:#3b1d6e;box-shadow:0 12px 40px #0008;pointer-events:none;width:max-content;max-width:90vw;animation:cpop .5s forwards;direction:rtl}.cban b{display:block;font-size:70px;line-height:1.3}@keyframes cpop{70%{transform:translate(-50%,-50%) scale(1.1)}to{transform:translate(-50%,-50%) scale(1)}}@media (prefers-reduced-motion:reduce){.cf{display:none}}';document.head.appendChild(st);
 function confetti(n){var col=['#ff1744','#ffd600','#00e676','#2979ff','#d500f9','#ff9100'];for(var i=0;i<n;i++){var d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=col[i%6];d.style.animationDuration=1.6+Math.random()*1.8+'s';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);(function(x){setTimeout(function(){x.remove()},4200)})(d)}}
-function banner(icon,text){[].forEach.call(document.querySelectorAll('.cban'),function(x){x.remove()});var b=document.createElement('div');b.className='cban';b.setAttribute('aria-live','polite');var i=document.createElement('b');i.textContent=icon;b.appendChild(i);b.appendChild(document.createTextNode(text));document.body.appendChild(b);setTimeout(function(){b.remove()},3000)}
+function applause(){try{var a=applause.a||(applause.a=new(window.AudioContext||window.webkitAudioContext)());if(a.state==='suspended')a.resume();var sr=a.sampleRate,len=sr*3.6|0,buf=a.createBuffer(1,len,sr),d=buf.getChannelData(0),i,k,top=0;
+ for(k=0;k<420;k++){var t=Math.random()*3.3,env=Math.min(1,t/.35)*Math.min(1,(3.4-t)/1.3),n=sr*.022|0,at=t*sr|0,amp=(.25+Math.random()*.75)*env;for(i=0;i<n&&at+i<len;i++)d[at+i]+=(Math.random()*2-1)*amp*Math.exp(-i/(sr*.004))}
+ for(i=0;i<len;i++)top=Math.max(top,Math.abs(d[i]));for(i=0;i<len;i++)d[i]/=top||1;
+ var s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=buf;f.type='bandpass';f.frequency.value=1500;f.Q.value=.6;g.gain.value=1.1;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}catch(e){}}
+function banner(icon,text){applause();[].forEach.call(document.querySelectorAll('.cban'),function(x){x.remove()});var b=document.createElement('div');b.className='cban';b.setAttribute('aria-live','polite');var i=document.createElement('b');i.textContent=icon+' 👏';b.appendChild(i);b.appendChild(document.createTextNode(text));document.body.appendChild(b);setTimeout(function(){b.remove()},3000)}
 var SEL='#ar,#en,#order,#tf,#mc,#sort,#gr,#mf,#find,#build,#open',state=new WeakMap();
 if(typeof window.score==='function'){var old=window.score;window.score=function(first){
  var el=typeof lastEl!=='undefined'&&lastEl,box=el&&el.closest&&el.closest(SEL);var r=old.apply(this,arguments);
@@ -821,4 +852,32 @@ if(!q){var o=document.createElement('div');o.id='langask';o.style.cssText='posit
  o.innerHTML='<div style="background:#fff8e1;border:6px solid #ffb300;border-radius:24px;padding:22px;max-width:380px;width:100%;text-align:center;color:#3b1d6e;font:800 20px/1.6 system-ui"><div dir="rtl">اِخْتَرْ لُغَةَ الأَسْئِلَةِ</div><div dir="ltr">Choose the language of the questions</div><div style="display:flex;gap:12px;margin-top:16px;direction:ltr"></div></div>';
  [['عَرَبِي',0],['English',1]].forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=v[0];b.style.cssText='flex:1;font:900 24px system-ui;border:0;border-radius:18px;padding:16px 0;background:#3b1d6e;color:#fff;cursor:pointer';b.onclick=function(){btns[v[1]].click();o.remove()};o.firstChild.lastChild.appendChild(b)});
  document.body.appendChild(o)}})();
+</script>
+
+
+<script id="uiar">
+(function(){
+/* English version: the games' buttons and messages in English (stories and questions stay Arabic) */
+var K={irab:'🎯 I‘rab challenge',gfast:'⚡ Quick i‘rab',pick:'Parse',perfect:'A whole sentence without mistakes!',revis:'Review',fast:'⚡ Quick vocabulary',all:'📚 All questions',live:'🔴 Play live with the class',host:'👩‍🏫 I am the teacher: start a game',joinme:'🙋 I am a student: join',code:'Game code',yourname:'Your name',go:'✅ Enter',howto:'Open 🎮, then “Play live”, and type the code',players:'Players',start:'▶ Start',mins:'minutes',finish:'⏹ End the game',wait:'Wait for the teacher to start…',over:'🏁 Game over!',net:'Connection problem. Try again.',nogame:'Wrong code.',place:'Your place',newgame:'🔄 New game',flash:'📇 Vocabulary cards',gold:'💰 Treasure quiz',flip:'Tap the card to flip it',know:'✅ I know it',again:'🔁 Review it',chest:'Choose a chest!',late:'Time is up!',wheel:'🎡 Speaking wheel',team:'🏁 Team quiz',mem:'🃏 Memory cards',rev:'🔁 Review corner',spin:'🎡 Spin the wheel',ans:'💡 Suggested answer',a:'Green team',b:'Red team',tie:'Tie!',moves:'Tries',empty:'No mistakes to review. Well done! 🌟',speak:'Answer out loud in a full sentence.',title:'More games',dict:'👂 Listening dictation',chal:'⚡ 60-second challenge',read:'🎙️ I read and record',cert:'📜 My certificate',close:'✕ Close',back:'↩ Back',listen:'🔊 Listen',build:'🧩 Build what you heard',rec:'🎙️ Record',stop:'⏹ Stop',next:'Next ▶',nomic:'The microphone is not available here.',name:'Type your name',make:'📜 Create my certificate',dl:'⬇️ Download the certificate',menu:'🎮 Games'};
+var MORE={'✔ تَحَقَّقْ مِنْ نُطْقِي':'✔ Check my pronunciation','🔴 اِقْرَأِ الجُمْلَةَ ثُمَّ اضْغَطْ عَلَى تَحَقَّقْ.':'🔴 Read the sentence, then click Check.','اِنْتَهَى التَّسْجِيلُ. اِضْغَطْ عَلَى تَحَقَّقْ.':'Recording finished. Click Check.','سَجِّلْ صَوْتَكَ أَوَّلًا.':'Record yourself first.','لَمْ أَسْمَعْ شَيْئًا. حَاوِلْ مَرَّةً أُخْرَى.':'I did not hear anything. Try again.','اِسْمَحْ بِاسْتِعْمَالِ المِيكْرُوفُونِ ثُمَّ حَاوِلْ.':'Allow the microphone, then try again.','أَحْسَنْتَ! أَنْهَيْتَ التَّمْرِينَ':'Well done! You finished the exercise','مُمْتَازٌ! كُلُّ الإِجَابَاتِ صَحِيحَةٌ':'Excellent! All answers are correct'};
+var AR={"menu":"🎮 أَلْعَابٌ","irab":"🎯 تَحَدِّي الإِعْرَابِ","gfast":"⚡ الإِعْرَابُ السَّرِيعُ","pick":"أَعْرِبْ","perfect":"جُمْلَةٌ كَامِلَةٌ بِلَا خَطَأٍ!","revis":"مُرَاجَعَةٌ","fast":"⚡ المُفْرَدَاتُ السَّرِيعَةُ","all":"📚 كُلُّ الأَسْئِلَةِ","live":"🔴 لَعِبٌ مُبَاشِرٌ مَعَ الصَّفِّ","host":"👩‍🏫 أَنَا المُعَلِّمَةُ: أَبْدَأُ لُعْبَةً","joinme":"🙋 أَنَا تِلْمِيذٌ: أَنْضَمُّ","code":"رَمْزُ اللُّعْبَةِ","yourname":"اِسْمُكَ","go":"✅ اُدْخُلْ","howto":"اِفْتَحُوا 🎮 ثُمَّ «لَعِبٌ مُبَاشِرٌ» وَاكْتُبُوا الرَّمْزَ","players":"اللَّاعِبُونَ","start":"▶ اِبْدَأْ","mins":"دَقَائِقَ","finish":"⏹ أَنْهِ اللُّعْبَةَ","wait":"اِنْتَظِرْ حَتَّى تَبْدَأَ المُعَلِّمَةُ…","over":"🏁 اِنْتَهَتِ اللُّعْبَةُ!","net":"مُشْكِلَةٌ فِي الِاتِّصَالِ. حَاوِلْ مَرَّةً أُخْرَى.","nogame":"الرَّمْزُ غَيْرُ صَحِيحٍ.","robbed":"أَخَذَ مِنْكَ","place":"مَرْتَبَتُكَ","newgame":"🔄 لُعْبَةٌ جَدِيدَةٌ","flash":"📇 بِطَاقَاتُ المُفْرَدَاتِ","gold":"💰 مُسَابَقَةُ الكَنْزِ","flip":"اِضْغَطْ عَلَى البِطَاقَةِ لِتَقْلِبَهَا","know":"✅ أَعْرِفُهَا","again":"🔁 أُرَاجِعُهَا","chest":"اِخْتَرْ صُنْدُوقًا!","you":"أَنْتَ","steal":"أَخَذْتَ","late":"اِنْتَهَى الوَقْتُ!","wheel":"🎡 عَجَلَةُ الكَلَامِ","team":"🏁 مُسَابَقَةُ الفَرِيقَيْنِ","mem":"🃏 بِطَاقَاتُ الذَّاكِرَةِ","rev":"🔁 رُكْنُ المُرَاجَعَةِ","spin":"🎡 أَدِرِ العَجَلَةَ","ans":"💡 جَوَابٌ مُقْتَرَحٌ","a":"الفَرِيقُ الأَخْضَرُ","b":"الفَرِيقُ الأَحْمَرُ","turn":"دَوْرُ","wins":"فَازَ","tie":"تَعَادُلٌ!","moves":"المُحَاوَلَاتُ","empty":"لَا أَخْطَاءَ لِلْمُرَاجَعَةِ. أَحْسَنْتَ! 🌟","speak":"أَجِبْ بِصَوْتٍ عَالٍ وَبِجُمْلَةٍ كَامِلَةٍ","title":"أَلْعَابٌ أُخْرَى","dict":"👂 إِمْلَاءُ الِاسْتِمَاعِ","chal":"⚡ تَحَدِّي 60 ثَانِيَةً","read":"🎙️ أَقْرَأُ وَأُسَجِّلُ","cert":"📜 شَهَادَتِي","close":"✕ إِغْلَاقٌ","back":"↩ رُجُوعٌ","listen":"🔊 اِسْتَمِعْ","build":"🧩 رَكِّبْ مَا سَمِعْتَ","rec":"🎙️ سَجِّلْ","stop":"⏹ أَوْقِفْ","mine":"▶ تَسْجِيلِي","next":"التَّالِي ◀","rec0":"أَفْضَلُ نَتِيجَةٍ","nomic":"لَا يُمْكِنُ اسْتِعْمَالُ المِيكْرُوفُونِ هُنَا.","name":"اُكْتُبِ اسْمَكَ","make":"📜 أَنْشِئْ شَهَادَتِي","dl":"⬇️ حَمِّلِ الشَّهَادَةَ"};
+var norm=function(t){return t.replace(/[\u064b-\u065f\u0670\u0640]/g,'').replace(/\s+/g,' ').trim()};
+var D={};Object.keys(K).forEach(function(k){if(AR[k])D[norm(AR[k])]=K[k]});Object.keys(MORE).forEach(function(k){D[norm(k)]=MORE[k]});
+var H=Object.prototype.hasOwnProperty;
+function tr(t){var n=norm(t);if(H.call(D,n))return D[n];
+ var m=n.match(/^(🌟 ممتاز! كل الكلمات صحيحة\.|استمع ثم أعد الكلمات الحمراء\.) \(سمعت: (.*)\)$/);
+ if(m)return (m[1].charAt(0)==='🌟'?'🌟 Excellent! All the words are correct.':'Listen, then repeat the red words.')+' (I heard: '+t.slice(t.indexOf('«'))}
+function btns(){return document.querySelectorAll('.trsw button')}
+function en(){var b=btns();return !!(b[1]&&b[1].classList.contains('on'))}
+function node(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest('.trsw,#langask,.tr,.arq'))return;
+ var v=n.nodeValue;
+ if(en()){if(v===n._en)return;var t=v.trim();if(!t)return;var r=tr(t);if(r){n._ar=v;n._en=v.replace(t,function(){return r});n.nodeValue=n._en;if(!p.hasAttribute('dir')){p.dir='auto';p._dir=1}}}
+ else if(n._ar!==undefined){if(v===n._en)n.nodeValue=n._ar;delete n._ar;delete n._en;if(p._dir){p.removeAttribute('dir');delete p._dir}}}
+function walk(x){if(x.nodeType===3)return node(x);if(x.nodeType!==1)return;var w=document.createTreeWalker(x,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);L.forEach(node)}
+function start(){
+ new MutationObserver(function(M){if(!en())return;M.forEach(function(m){if(m.type==='characterData')node(m.target);else [].forEach.call(m.addedNodes,walk)})}).observe(document.body,{subtree:true,childList:true,characterData:true});
+ var was=en(),sw=document.querySelector('.trsw');if(sw)new MutationObserver(function(){if(en()!==was){was=en();walk(document.body)}}).observe(sw,{subtree:true,attributes:true,attributeFilter:['class']});
+ walk(document.body)}
+if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
 </script>
