@@ -856,11 +856,13 @@ if(!q){var o=document.createElement('div');o.id='langask';o.style.cssText='posit
 </script>
 
 
+
+
 <script id="uiar">
 (function(){
 /* English version: the games' buttons and messages in English (stories and questions stay Arabic) */
 var K={irab:'🎯 I‘rab challenge',gfast:'⚡ Quick i‘rab',pick:'Parse',perfect:'A whole sentence without mistakes!',revis:'Review',fast:'⚡ Quick vocabulary',all:'📚 All questions',live:'🔴 Play live with the class',host:'👩‍🏫 I am the teacher: start a game',joinme:'🙋 I am a student: join',code:'Game code',yourname:'Your name',go:'✅ Enter',howto:'Open 🎮, then “Play live”, and type the code',players:'Players',start:'▶ Start',mins:'minutes',finish:'⏹ End the game',wait:'Wait for the teacher to start…',over:'🏁 Game over!',net:'Connection problem. Try again.',nogame:'Wrong code.',place:'Your place',newgame:'🔄 New game',flash:'📇 Vocabulary cards',gold:'💰 Treasure quiz',flip:'Tap the card to flip it',know:'✅ I know it',again:'🔁 Review it',chest:'Choose a chest!',late:'Time is up!',wheel:'🎡 Speaking wheel',team:'🏁 Team quiz',mem:'🃏 Memory cards',rev:'🔁 Review corner',spin:'🎡 Spin the wheel',ans:'💡 Suggested answer',a:'Green team',b:'Red team',tie:'Tie!',moves:'Tries',empty:'No mistakes to review. Well done! 🌟',speak:'Answer out loud in a full sentence.',title:'More games',dict:'👂 Listening dictation',chal:'⚡ 60-second challenge',read:'🎙️ I read and record',cert:'📜 My certificate',close:'✕ Close',back:'↩ Back',listen:'🔊 Listen',build:'🧩 Build what you heard',rec:'🎙️ Record',stop:'⏹ Stop',next:'Next ▶',nomic:'The microphone is not available here.',name:'Type your name',make:'📜 Create my certificate',dl:'⬇️ Download the certificate',menu:'🎮 Games'};
-var MORE={'✔ تَحَقَّقْ مِنْ نُطْقِي':'✔ Check my pronunciation','🔴 اِقْرَأِ الجُمْلَةَ ثُمَّ اضْغَطْ عَلَى تَحَقَّقْ.':'🔴 Read the sentence, then click Check.','اِنْتَهَى التَّسْجِيلُ. اِضْغَطْ عَلَى تَحَقَّقْ.':'Recording finished. Click Check.','سَجِّلْ صَوْتَكَ أَوَّلًا.':'Record yourself first.','لَمْ أَسْمَعْ شَيْئًا. حَاوِلْ مَرَّةً أُخْرَى.':'I did not hear anything. Try again.','اِسْمَحْ بِاسْتِعْمَالِ المِيكْرُوفُونِ ثُمَّ حَاوِلْ.':'Allow the microphone, then try again.','أَحْسَنْتَ! أَنْهَيْتَ التَّمْرِينَ':'Well done! You finished the exercise','مُمْتَازٌ! كُلُّ الإِجَابَاتِ صَحِيحَةٌ':'Excellent! All answers are correct'};
+var MORE={"👂 اِسْتَمِعْ وَأَجِبْ (لِلشَّاشَةِ)": "👂 Listen and answer (TV)", "👂 اِسْتَمِعْ وَأَجِبْ": "👂 Listen and answer", "✕ إِغْلَاقٌ": "✕ Close", "اِسْتَمِعُوا جَيِّدًا! لَا أَقْلَامَ فِي المَرَّةِ الأُولَى.": "Listen carefully! No pens the first time.", "مَرَّاتُ الِاسْتِمَاعِ:": "Listens:", "▶ اِسْتَمِعْ": "▶ Listen", "⏸ تَوَقُّفٌ": "⏸ Pause", "الأَسْئِلَةُ ◀": "Questions ▶", "👁 أَظْهِرِ الإِجَابَةَ": "👁 Show the answer", "🔁 أَعِدِ الِاسْتِمَاعَ": "🔁 Listen again", "التَّالِي ◀": "Next ▶", "أَظْهِرِ النَّصَّ ◀": "Show the text ▶", "🔊 اِقْرَأْ مَعَ النَّصِّ": "🔊 Read with the text", "🟢 الفَرِيقُ الأَخْضَرُ": "🟢 Green team", "🔴 الفَرِيقُ الأَحْمَرُ": "🔴 Red team", "🤝 تَعَادُلٌ!": "🤝 Tie!", "🏆 فَازَ الفَرِيقُ الأَخْضَرُ!": "🏆 Green team wins!", "🏆 فَازَ الفَرِيقُ الأَحْمَرُ!": "🏆 Red team wins!", "📤 أَرْسِلْ إِجَابَاتِي": "📤 Send my answers", "اُكْتُبِ اسْمَكَ أَوَّلًا.": "Type your name first.", "اُكْتُبْ إِجَابَاتِكَ أَوَّلًا.": "Write your answers first.", "✅ أُرْسِلَتِ الإِجَابَاتُ!": "✅ Answers sent!", "❌ لَمْ تُرْسَلْ. تَأَكَّدْ مِنَ الإِنْتَرْنِتْ وَحَاوِلْ.": "❌ Not sent. Check the Internet and try again.",'✔ تَحَقَّقْ مِنْ نُطْقِي':'✔ Check my pronunciation','🔴 اِقْرَأِ الجُمْلَةَ ثُمَّ اضْغَطْ عَلَى تَحَقَّقْ.':'🔴 Read the sentence, then click Check.','اِنْتَهَى التَّسْجِيلُ. اِضْغَطْ عَلَى تَحَقَّقْ.':'Recording finished. Click Check.','سَجِّلْ صَوْتَكَ أَوَّلًا.':'Record yourself first.','لَمْ أَسْمَعْ شَيْئًا. حَاوِلْ مَرَّةً أُخْرَى.':'I did not hear anything. Try again.','اِسْمَحْ بِاسْتِعْمَالِ المِيكْرُوفُونِ ثُمَّ حَاوِلْ.':'Allow the microphone, then try again.','أَحْسَنْتَ! أَنْهَيْتَ التَّمْرِينَ':'Well done! You finished the exercise','مُمْتَازٌ! كُلُّ الإِجَابَاتِ صَحِيحَةٌ':'Excellent! All answers are correct'};
 var AR={"menu":"🎮 أَلْعَابٌ","irab":"🎯 تَحَدِّي الإِعْرَابِ","gfast":"⚡ الإِعْرَابُ السَّرِيعُ","pick":"أَعْرِبْ","perfect":"جُمْلَةٌ كَامِلَةٌ بِلَا خَطَأٍ!","revis":"مُرَاجَعَةٌ","fast":"⚡ المُفْرَدَاتُ السَّرِيعَةُ","all":"📚 كُلُّ الأَسْئِلَةِ","live":"🔴 لَعِبٌ مُبَاشِرٌ مَعَ الصَّفِّ","host":"👩‍🏫 أَنَا المُعَلِّمَةُ: أَبْدَأُ لُعْبَةً","joinme":"🙋 أَنَا تِلْمِيذٌ: أَنْضَمُّ","code":"رَمْزُ اللُّعْبَةِ","yourname":"اِسْمُكَ","go":"✅ اُدْخُلْ","howto":"اِفْتَحُوا 🎮 ثُمَّ «لَعِبٌ مُبَاشِرٌ» وَاكْتُبُوا الرَّمْزَ","players":"اللَّاعِبُونَ","start":"▶ اِبْدَأْ","mins":"دَقَائِقَ","finish":"⏹ أَنْهِ اللُّعْبَةَ","wait":"اِنْتَظِرْ حَتَّى تَبْدَأَ المُعَلِّمَةُ…","over":"🏁 اِنْتَهَتِ اللُّعْبَةُ!","net":"مُشْكِلَةٌ فِي الِاتِّصَالِ. حَاوِلْ مَرَّةً أُخْرَى.","nogame":"الرَّمْزُ غَيْرُ صَحِيحٍ.","robbed":"أَخَذَ مِنْكَ","place":"مَرْتَبَتُكَ","newgame":"🔄 لُعْبَةٌ جَدِيدَةٌ","flash":"📇 بِطَاقَاتُ المُفْرَدَاتِ","gold":"💰 مُسَابَقَةُ الكَنْزِ","flip":"اِضْغَطْ عَلَى البِطَاقَةِ لِتَقْلِبَهَا","know":"✅ أَعْرِفُهَا","again":"🔁 أُرَاجِعُهَا","chest":"اِخْتَرْ صُنْدُوقًا!","you":"أَنْتَ","steal":"أَخَذْتَ","late":"اِنْتَهَى الوَقْتُ!","wheel":"🎡 عَجَلَةُ الكَلَامِ","team":"🏁 مُسَابَقَةُ الفَرِيقَيْنِ","mem":"🃏 بِطَاقَاتُ الذَّاكِرَةِ","rev":"🔁 رُكْنُ المُرَاجَعَةِ","spin":"🎡 أَدِرِ العَجَلَةَ","ans":"💡 جَوَابٌ مُقْتَرَحٌ","a":"الفَرِيقُ الأَخْضَرُ","b":"الفَرِيقُ الأَحْمَرُ","turn":"دَوْرُ","wins":"فَازَ","tie":"تَعَادُلٌ!","moves":"المُحَاوَلَاتُ","empty":"لَا أَخْطَاءَ لِلْمُرَاجَعَةِ. أَحْسَنْتَ! 🌟","speak":"أَجِبْ بِصَوْتٍ عَالٍ وَبِجُمْلَةٍ كَامِلَةٍ","title":"أَلْعَابٌ أُخْرَى","dict":"👂 إِمْلَاءُ الِاسْتِمَاعِ","chal":"⚡ تَحَدِّي 60 ثَانِيَةً","read":"🎙️ أَقْرَأُ وَأُسَجِّلُ","cert":"📜 شَهَادَتِي","close":"✕ إِغْلَاقٌ","back":"↩ رُجُوعٌ","listen":"🔊 اِسْتَمِعْ","build":"🧩 رَكِّبْ مَا سَمِعْتَ","rec":"🎙️ سَجِّلْ","stop":"⏹ أَوْقِفْ","mine":"▶ تَسْجِيلِي","next":"التَّالِي ◀","rec0":"أَفْضَلُ نَتِيجَةٍ","nomic":"لَا يُمْكِنُ اسْتِعْمَالُ المِيكْرُوفُونِ هُنَا.","name":"اُكْتُبِ اسْمَكَ","make":"📜 أَنْشِئْ شَهَادَتِي","dl":"⬇️ حَمِّلِ الشَّهَادَةَ"};
 var norm=function(t){return t.replace(/[\u064b-\u065f\u0670\u0640]/g,'').replace(/\s+/g,' ').trim()};
 var D={};Object.keys(K).forEach(function(k){if(AR[k])D[norm(AR[k])]=K[k]});Object.keys(MORE).forEach(function(k){D[norm(k)]=MORE[k]});
@@ -880,5 +882,58 @@ function start(){
  var was=en(),sw=document.querySelector('.trsw');if(sw)new MutationObserver(function(){if(en()!==was){was=en();walk(document.body)}}).observe(sw,{subtree:true,attributes:true,attributeFilter:['class']});
  walk(document.body)}
 if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
+</script>
+
+<script id="arx">
+(function(){
+var URL_='https://script.google.com/macros/s/AKfycbx5nGwjS-YhDmXObyd4D3QtCw8AdSs7Lhu7xm8_n1xUM4uCLSMpBDAl-6_VtTab6qXO/exec';
+function el(t,x,p,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;if(p)p.appendChild(e);return e}
+function btn(x,p,f,c){var b=el('button',x,p,c);b.type='button';b.onclick=f;return b}
+/* ---- listening on the TV: the story's own recording, text hidden, then its questions ---- */
+function listening(){
+ var story=document.getElementById('story');if(!story||typeof voice==='undefined'||typeof opn==='undefined'||document.getElementById('eco-b'))return;
+ var st=el('style','#eco-b{display:block;margin:10px auto;border:4px solid #ffd600;border-radius:30px;background:#14533a;color:#fff;font:900 20px system-ui;padding:12px 24px;cursor:pointer}#eco{position:fixed;inset:0;z-index:100003;background:#1d0f3d;color:#fff;overflow:auto;padding:16px;text-align:center;font:600 24px/1.8 system-ui;direction:rtl}#eco button{border:0;border-radius:30px;background:#fff8e1;color:#1d0f3d;font:900 22px system-ui;padding:12px 24px;margin:8px;cursor:pointer}#eco button.g{background:#ffd600}#eco .ecard{max-width:900px;margin:12px auto;background:#fff;color:#161616;border-radius:22px;padding:22px;font-size:clamp(24px,3vw,34px);line-height:2}#eco .rep{color:#0a7a35;font-weight:800}',document.head);
+ var o,sc,plays;
+ function play(restart){try{stopRead()}catch(e){}if(restart)voice.currentTime=0;var p=voice.play();if(p&&p.catch)p.catch(function(){})}
+ function stop(){voice.pause()}
+ function screen(title){o.textContent='';btn('✕ إِغْلَاقٌ',o,function(){stop();voice.currentTime=0;o.remove()});el('h2',title,o)}
+ function score(){var d=el('div',null,o);['🟢 الفَرِيقُ الأَخْضَرُ','🔴 الفَرِيقُ الأَحْمَرُ'].forEach(function(n,i){var name=el('span',n,null),b=btn('',d,function(){sc[i]++;num.textContent=' : '+sc[i]+'  ➕'});b.appendChild(name);var num=el('span',' : '+sc[i]+'  ➕',b)})}
+ function start(){screen('👂 اِسْتَمِعْ وَأَجِبْ');el('div','اِسْتَمِعُوا جَيِّدًا! لَا أَقْلَامَ فِي المَرَّةِ الأُولَى.',o,'ecard');
+  var head=el('p',null,o);el('span','مَرَّاتُ الِاسْتِمَاعِ: ',head);var n=el('span',String(plays),head);
+  btn('▶ اِسْتَمِعْ',o,function(){if(voice.paused){if(!voice.currentTime||voice.ended){plays++;n.textContent=plays}play()}},'g');btn('⏸ تَوَقُّفٌ',o,stop);btn('الأَسْئِلَةُ ◀',o,function(){stop();ask(0)})}
+ function ask(i){screen('👂 اِسْتَمِعْ وَأَجِبْ');el('p',(i+1)+' / '+opn.length,o).dir='ltr';var c=el('div',null,o,'ecard');el('div',opn[i][0],c);var r=el('div',null,c,'rep');
+  btn('👁 أَظْهِرِ الإِجَابَةَ',o,function(){r.textContent=opn[i][1]},'g');btn('🔁 أَعِدِ الِاسْتِمَاعَ',o,function(){play(true)});btn('⏸ تَوَقُّفٌ',o,stop);score();
+  btn(i+1<opn.length?'التَّالِي ◀':'أَظْهِرِ النَّصَّ ◀',o,function(){stop();i+1<opn.length?ask(i+1):end()})}
+ function end(){screen('👂 اِسْتَمِعْ وَأَجِبْ');var c=el('div',null,o,'ecard');[].forEach.call(story.querySelectorAll('p'),function(p){el('p',p.textContent,c)});
+  btn('🔊 اِقْرَأْ مَعَ النَّصِّ',o,function(){play(true)},'g');btn('⏸ تَوَقُّفٌ',o,stop);score();el('h2',sc[0]===sc[1]?'🤝 تَعَادُلٌ!':sc[0]>sc[1]?'🏆 فَازَ الفَرِيقُ الأَخْضَرُ!':'🏆 فَازَ الفَرِيقُ الأَحْمَرُ!',o);
+  if(window.CELE)CELE.confetti(100)}
+ var b=el('button','👂 اِسْتَمِعْ وَأَجِبْ (لِلشَّاشَةِ)');b.id='eco-b';b.type='button';b.onclick=function(){o=el('div',null,document.body);o.id='eco';sc=[0,0];plays=0;voice.currentTime=0;start()};
+ story.parentNode.insertBefore(b,story);
+}
+/* ---- send the written answers of a tab to the teacher's sheet ---- */
+function sending(){
+ var SEL='textarea,input.ans';
+ el('style','.envoi{text-align:center;margin:12px auto;font:600 18px system-ui}.envoi button{font:800 18px system-ui;padding:12px 22px;border:0;border-radius:99px;background:#15803d;color:#fff;cursor:pointer}.envoi button:disabled{opacity:.6}.envoi input{font:600 18px system-ui;padding:8px 12px;border:2px solid #15803d;border-radius:12px;margin:6px;text-align:center}.envoi div:empty{display:none}',document.head);
+ [].forEach.call(document.querySelectorAll('.page'),function(p,i){
+  if(!p.querySelector(SEL)||p.querySelector('.envoi'))return;
+  var box=el('div',null,p,'envoi'),who=el('input',null,box);who.placeholder='اِسْمُكَ';who.maxLength=30;who.hidden=true;
+  var b=btn('📤 أَرْسِلْ إِجَابَاتِي',box,send),msg=el('div',null,box);
+  function send(){
+   var name='';try{name=JSON.parse(localStorage.getItem('nick'))||''}catch(e){}
+   if(!name)name=who.value.trim();
+   if(!name){who.hidden=false;who.focus();msg.textContent='اُكْتُبِ اسْمَكَ أَوَّلًا.';return}
+   var list=[];
+   [].forEach.call(p.querySelectorAll(SEL),function(f,k){var v=f.value.trim();if(!v)return;
+    var q=f.getAttribute('aria-label')||'';list.push([String(k+1),(q+' → '+v).slice(0,600)])});
+   if(!list.length){msg.textContent='اُكْتُبْ إِجَابَاتِكَ أَوَّلًا.';return}
+   b.disabled=true;msg.textContent='…';
+   fetch(URL_,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,book:document.title,page:String(i+1),answers:list.slice(0,80)})})
+    .then(function(){msg.textContent='✅ أُرْسِلَتِ الإِجَابَاتُ!'},function(){msg.textContent='❌ لَمْ تُرْسَلْ. تَأَكَّدْ مِنَ الإِنْتَرْنِتْ وَحَاوِلْ.'})
+    .then(function(){b.disabled=false})}
+ });
+}
+function go(){listening();sending()}
+if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)});
 })();
 </script>
