@@ -667,7 +667,22 @@ var sget=function(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){r
 var here=location.href.split('#')[0].split('?')[0];
 function board(box,players,full){box.textContent='';box.dir='ltr';players.forEach(function(p,k){if(!full&&k>4&&!p.me)return;el('div',p.me?'me':'',box,(['🥇','🥈','🥉'][k]||(k+1))+'  '+p.n+'   💰 '+p.g)})}
 function fail(c,code){var m=c.querySelector('.xerr')||el('div','xerr',c);m.textContent=code==='nogame'||code==='over'?L.nogame:L.net}
-function liveMenu(){var c=screen(L.live);btn(c,L.joinme,function(){joinForm('')});btn(c,L.host,host,'alt');foot(c)}
+function liveMenu(){var c=screen(L.live);btn(c,L.joinme,function(){joinForm('')});btn(c,L.host,host,'alt');btn(c,ST.t,study,'ok');foot(c)}
+/* study together on the TV: no devices, the class answers out loud and the teacher clicks */
+var ST=AR?{t:'📺 الدِّرَاسَةُ مَعًا (بِدُونِ أَجْهِزَةٍ)',all:'📚 كُلُّ الأَسْئِلَةِ',voc:'⚡ المُفْرَدَاتُ',gr:'✏️ القَوَاعِدُ وَالإِعْرَابُ',show:'👁 أَظْهِرِ الجَوَابَ',end:'🎉 أَحْسَنْتُمْ!'}:{t:'📺 Étudier ensemble (sans appareils)',all:'📚 Toutes les questions',voc:'⚡ Vocabulaire',gr:'✏️ Grammaire',show:'👁 Voir la réponse',end:'🎉 Bravo à tous !'};
+function study(){var c=screen(ST.t);btn(c,ST.all,function(){studyRun(mix(vocabQ().concat(quizItems())).slice(0,20))});btn(c,ST.voc,function(){studyRun(vocabQ().slice(0,20))});
+ if(SP)btn(c,ST.gr,function(){studyRun(gramItems(20))});
+ if(AR&&SP&&SP.s){btn(c,'🎯 '+L.irab.replace('🎯 ',''),irab);btn(c,'🧱 بِنَاءُ الجُمْلَةِ',function(){irab(true)})}foot(c)}
+function studyRun(list){var i=0,stars=0;
+ function step(){var c=screen(ST.t);
+  if(i>=list.length){el('div','big',c,ST.end);el('div','big',c,'⭐ '+stars+' / '+list.length);[523,659,784,1047].forEach(function(f,z){setTimeout(function(){beep(f,.3)},z*140)});btn(c,L.next,study,'ok');btn(c,L.close,shut,'alt');return}
+  var it=list[i],done=false;var t=c.querySelector('.big');t.style.cssText='font-size:1.2em;margin:0';el('div','',c,(i+1)+' / '+list.length+'    ⭐ '+stars).dir='ltr';var q=el('div','',c,it.q);q.dir='auto';q.style.cssText='font-size:1.6em;white-space:pre-line;margin:4px 0';var box=el('div','',c);box.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:0 12px';
+  function reveal(b){if(done)return;done=true;[].forEach.call(box.children,function(x){x.disabled=true;if(x.dataset.v===it.right){x.className='ok';x.disabled=false;x.style.pointerEvents='none'}});
+   if(b){if(b.dataset.v===it.right){stars++;beep(880,.2)}else{b.className='no';b.disabled=false;b.style.pointerEvents='none';beep(180,.3)}}sb.hidden=true}
+  mix(it.opts).forEach(function(o){var b=btn(box,o,function(){reveal(b)});b.dataset.v=o;b.dir='auto'});
+  var sb=btn(c,ST.show,function(){reveal()},'alt');var row=el('div','',c);row.style.cssText='display:grid;grid-template-columns:2fr 2fr 1fr;gap:0 12px';row.appendChild(sb);var nx=btn(row,L.next,function(){i++;step()},'ok');var cl=btn(row,L.close,shut,'alt');
+  [].concat([].slice.call(box.children),[sb,nx,cl]).forEach(function(b){b.style.setProperty('padding','1.6vmin 8px','important');b.style.setProperty('margin-top','10px','important')})}
+ step()}
 /* teacher */
 function host(){var c=screen(L.live),h=sget('xhost');
  if(h){api({action:'state',code:h.code}).then(function(st){if(!c.isConnected)return;if(st.error||st.status==='end'){sput('xhost',null);host()}else lobby(h)}).catch(function(){fail(c)});return}
@@ -678,6 +693,7 @@ function lobby(h){var c=screen(L.live);
  function draw(st){if(st.error)return fail(c,st.error);
   if(st.status!==shown){shown=st.status;ctl.textContent='';
    if(shown==='lobby'){var mb_=['all','fast'].map(function(m){var x=btn(ctl,L[m],function(){mode=m;mb_.forEach(function(y,n){y.className=['all','fast'][n]===m?'':'alt'})},m===mode?'':'alt');return x})}
+   if(shown==='lobby')btn(ctl,ST.t,study,'alt');
    if(shown==='lobby')[3,5,7].forEach(function(m){btn(ctl,L.start+' ('+m+' '+L.mins+')',function(){api({action:'start',code:h.code,key:h.key,min:m,mode:mode}).then(draw).catch(function(){fail(c)})},'ok')});
    if(shown==='play'){top_.hidden=true;btn(ctl,L.finish,function(){api({action:'end',code:h.code,key:h.key}).then(draw).catch(function(){fail(c)})},'no')}
    if(shown==='end'){top_.hidden=true;sput('xhost',null);beep(880,.6);btn(ctl,L.newgame,host)}}
