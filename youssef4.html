@@ -832,7 +832,7 @@ var S='#tabs button,h2,.head>span:first-child,.hint,.q>div:not(.opts):not(.model
 var st=document.createElement('style');st.textContent='.tr{display:block;direction:ltr;unicode-bidi:plaintext;text-align:center;font:700 17px/1.5 system-ui,sans-serif;margin:2px 0}h2 .tr{font-size:20px}#tabs .tr{font-size:15px}.arq{display:none}.trsw{display:inline-flex;border:2px solid #5d4a8a;border-radius:12px;overflow:hidden;direction:ltr}.trsw button{all:unset;cursor:pointer;padding:6px 14px;font:700 16px system-ui;background:#fff;color:#5d4a8a}.trsw button.on{background:#5d4a8a;color:#fff}';document.head.appendChild(st);
 var norm=function(t){return (t.match(/[\u0621-\u063a\u0641-\u064a]/g)||[]).join('')};
 var q=(location.search.match(/[?&]lang=(en|ar)/)||[])[1],on=q==='en';
-E['القصة']='Story';
+E['القصة']='Story';if(!E['التحدي'])E['التحدي']='Challenge';if(!E['تحدنفسكفيهذهالقصة'])E['تحدنفسكفيهذهالقصة']='Challenge yourself on this story';if(!E['مراجعةللقصصالسابقة'])E['مراجعةللقصصالسابقة']='Spiral review of the earlier stories';if(!E['المفردات'])E['المفردات']='Vocabulary';if(!E['أتذكرالقصص'])E['أتذكرالقصص']='I remember the stories';if(!E['تحديالإعراب'])E['تحديالإعراب']='I‘rab challenge';if(!E['تحديالنخبة'])E['تحديالنخبة']='Elite challenge';if(!E['استعملالكلمتينفيجملةمنعندك'])E['استعملالكلمتينفيجملةمنعندك']='Use the two words in a sentence of your own';
 var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeout(apply,120)});
 function apply(){mo.disconnect();[].forEach.call(document.querySelectorAll(S),function(el){if(el.closest('.xw'))return;var d=el.querySelector(':scope>.tr'),w=el.querySelector(':scope>.arq');
   if(!on){if(d){d.remove();while(w.firstChild)el.insertBefore(w.firstChild,w);w.remove()}return}if(d)return;
@@ -930,5 +930,29 @@ function sending(){
 }
 function go(){listening();sending()}
 if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)});
+})();
+</script>
+
+
+<script id="spirale">
+(function(){
+var D={"first": false, "parts": [["A", "المُفْرَدَاتُ", [["أَيُّ كَلِمَةٍ مَعْنَاهَا: ‎“will be saved”‎ ؟", ["يَسْتَحِقُّ", "سَيَنْجُو", "أَمَانَةٌ", "أَمَرَ"], 1], ["أَيُّ كَلِمَةٍ مَعْنَاهَا: ‎“they confessed”‎ ؟", ["أَمَرَ", "اِعْتَرَفْنَ", "أَمَانَةٌ", "لِيَشْتَرُوا"], 1], ["أَيُّ كَلِمَةٍ مَعْنَاهَا: ‎“fat”‎ ؟", ["سِمَانٌ", "لَحِقَتْ بِهِ", "المَجَاعَةُ", "يَسْتَحِقُّ"], 0], ["أَيُّ كَلِمَةٍ مَعْنَاهَا: ‎“honesty”‎ ؟", ["أَمَانَةٌ", "فَتَيَانِ", "يُوَاسِي", "رَفَضَ"], 0], ["أَيُّ كَلِمَةٍ مَعْنَاهَا: ‎“a promise”‎ ؟", ["النَّدَمُ", "عَهْدٌ", "يُوَاسِي", "فَرَجٌ"], 1], ["أَيُّ كَلِمَةٍ مَعْنَاهَا: ‎“he recognized them”‎ ؟", ["عَفَا عَنْهُمْ", "تَظْهَرَ", "عَرَفَهُمْ", "لَحِقَتْ بِهِ"], 2]]], ["B", "أَتَذَكَّرُ القِصَصَ", [["(يُوسُفُ فِي السِّجْنِ وَتَفْسِيرُ الرُّؤْيَا) دَعَا يُوسُفُ الفَتَيَيْنِ إِلَى:", ["عِبَادَةِ اللَّهِ", "الغَضَبِ", "الهَرَبِ"], 0], ["(يُوسُفُ فِي السِّجْنِ وَتَفْسِيرُ الرُّؤْيَا) ظَلَّ يُوسُفُ فِي السِّجْنِ:", ["خَائِفًا", "ثَابِتًا عَلَى إِيمَانِهِ", "يَائِسًا"], 1], ["(يُوسُفُ بَيْنَ القَصْرِ وَالسِّجْنِ) دَخَلَ يُوسُفُ السِّجْنَ:", ["مَظْلُومًا", "مُذْنِبًا", "هَارِبًا"], 0], ["(رُؤْيَا الْمَلِكِ وَبَرَاءَةُ يُوسُفَ عَلَيْهِ السَّلَامُ) تَأْتِي أَوَّلًا:", ["سَبْعُ سَنَوَاتِ جُوعٍ", "سَبْعُ سَنَوَاتِ خَيْرٍ", "سَنَةٌ وَاحِدَةٌ"], 1]]], ["C", "صَحٌّ أَمْ خَطَأٌ؟", [["(يُوسُفُ بَيْنَ القَصْرِ وَالسِّجْنِ) وُجِدَ قَمِيصُ يُوسُفَ مَقْدُودًا مِنْ أَمَامٍ.", ["صَحٌّ", "خَطَأٌ"], 1], ["(يُوسُفُ فِي السِّجْنِ وَتَفْسِيرُ الرُّؤْيَا) طَلَبَ الفَتَيَانِ مِنْ يُوسُفَ أَنْ يُفَسِّرَ لَهُمَا الرُّؤْيَتَيْنِ.", ["صَحٌّ", "خَطَأٌ"], 0], ["(يُوسُفُ فِي السِّجْنِ وَتَفْسِيرُ الرُّؤْيَا) رَأَى الفَتَى الأَوَّلُ أَنَّهُ يَعْصِرُ عِنَبًا.", ["صَحٌّ", "خَطَأٌ"], 0]]], ["D", "القَوَاعِدُ", [["أَقْسَامُ الكَلَامِ — أَيُّ كَلِمَةٍ حَرْفٌ؟", ["فِي", "قَمِيصٌ", "قَالَ"], 0], ["المُفْرَدُ وَالمُثَنَّى — مُثَنَّى «رُؤْيَا» المَرْفُوعُ:", ["رُؤْيَيَيْنِ", "رُؤْيَيَانِ", "رُؤْيَاانِ"], 1], ["أَقْسَامُ الكَلَامِ — فِي قَصْرِ العَزِيزِ.", ["مُفِيدَةٌ", "غَيْرُ مُفِيدَةٍ"], 1], ["المُفْرَدُ وَالمُثَنَّى — مُثَنَّى «رَجُلٌ» المَرْفُوعُ:", ["رِجَالٌ", "رَجُلَانِ", "رَجُلَيْنِ"], 1], ["جَمْعُ المُذَكَّرِ السَّالِمُ — أَرْسَلَ يُوسُفُ (قَمِيصَهُ). إِعْرَابُ «قَمِيصَهُ»:", ["مَفْعُولٌ بِهِ مَنْصُوبٌ بِالفَتْحَةِ", "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ", "اِسْمٌ مَجْرُورٌ بِالكَسْرَةِ"], 0]]], ["E", "تَحَدِّي الإِعْرَابِ", [["أَعْرِبْ كَلِمَةَ «الفَتَيَيْنِ» فِي الجُمْلَةِ: نَصَحَ يُوسُفُ الفَتَيَيْنِ", ["مَفْعُولٌ بِهِ مَنْصُوبٌ بِاليَاءِ", "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالكَسْرَةِ", "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالفَتْحَةِ", "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالفَتْحَةِ، وَالهَاءُ مُضَافٌ إِلَيْهِ"], 0], ["أَعْرِبْ كَلِمَةَ «حَزِنَ» فِي الجُمْلَةِ: حَزِنَ يَعْقُوبُ عَلَى يُوسُفَ", ["فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الفَتْحِ المُقَدَّرِ", "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الفَتْحِ، وَالتَّاءُ لِلتَّأْنِيثِ", "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الفَتْحِ", "فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى السُّكُونِ"], 2], ["أَعْرِبْ كَلِمَةَ «الخَبَرَ» فِي الجُمْلَةِ: سَمِعَتِ المَدِينَةُ الخَبَرَ", ["مَفْعُولٌ بِهِ مَنْصُوبٌ بِالفَتْحَةِ، وَالهَاءُ مُضَافٌ إِلَيْهِ", "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالكَسْرَةِ", "مَفْعُولٌ بِهِ مَنْصُوبٌ بِاليَاءِ", "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالفَتْحَةِ"], 3], ["أَعْرِبْ كَلِمَةَ «شَرَحَ» فِي الجُمْلَةِ: شَرَحَ يُوسُفُ التَّوْحِيدَ لِلسَّجِينَيْنِ", ["فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى السُّكُونِ", "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الفَتْحِ", "فِعْلٌ مَاضٍ، وَوَاوُ الجَمَاعَةِ فَاعِلٌ", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ بِالضَّمَّةِ"], 1]]]], "two": ["فَتَيَانِ", "مَظْلُومٌ"]};
+function go_(){
+ var nav=document.getElementById('tabs');if(!nav||typeof score!=='function'||typeof pg==='undefined')return;
+ var st=document.createElement('style');st.textContent='.spi h3{margin:18px 0 6px;color:#fff;background:linear-gradient(90deg,#c8102e,#6a1b9a);border-radius:12px;padding:6px 14px}.spi .opts button{white-space:normal}';document.head.appendChild(st);
+ function quest(par,text,opts,right){var q=document.createElement('div');q.className='q';var d=document.createElement('div');d.textContent=text;q.appendChild(d);var o=document.createElement('div');o.className='opts';q.appendChild(o);par.appendChild(q);var first=true;opts.forEach(function(t,i){var b=btn(t,o);b.onclick=function(){if(i===right){b.classList.add('good');[].forEach.call(o.children,function(x){x.disabled=true});yes();score(first)}else{first=false;flash(b)}}})}
+ var last=pg[pg.length-1],n=pg.length;
+ var p=document.createElement('section');p.className='page spi';p.id='p'+(n+1);p.hidden=true;p.dir='rtl';last.parentNode.insertBefore(p,last.nextSibling);pg.push(p);
+ function el(t,c,x,par){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;(par||p).appendChild(e);return e}
+ el('h2',null,'التَّحَدِّي');
+ el('div','head',null).appendChild(el('span',null,D.first?'تَحَدَّ نَفْسَكَ فِي هَذِهِ القِصَّةِ':'مُرَاجَعَةٌ لِلْقِصَصِ السَّابِقَةِ'));
+ D.parts.forEach(function(s){if(!s[2].length)return;el('h3',null,s[1]);var box=el('div');s[2].forEach(function(q){quest(box,q[0],q[1],q[2])})});
+ if(D.two.length===2){el('h3',null,'تَحَدِّي النُّخْبَةِ');el('div','head').appendChild(el('span',null,'اِسْتَعْمِلِ الكَلِمَتَيْنِ فِي جُمْلَةٍ مِنْ عِنْدِكَ'));var w=el('div','q');el('div',null,'«'+D.two[0]+'» ، «'+D.two[1]+'»',w);el('textarea',null,null,w).rows=3}
+ el('div','well').setAttribute('aria-live','polite');
+ var t=document.createElement('button');t.className='tab';t.textContent='التَّحَدِّي 🔁';nav.appendChild(t);
+ t.onclick=function(){go(n);try{history.replaceState(null,'','#'+(n+1))}catch(e){}};
+ if(location.hash==='#'+(n+1))go(n);
+}
+go_();
 })();
 </script>
